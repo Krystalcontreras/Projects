@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLOOM FESTIVAL 2027 • March 20–21 • Sheep Meadow, Central Park, NYC</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Editorial Fonts: Playfair Display, Lora, DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Lora:ital,wght@0,500;0,600;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <script>
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo(0, 0);
+
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FFFAFA',
+            blushPaper: '#FFF0F6',
+            blushPink: '#F7B7D6',
+            bubblegum: '#F8B6C1',
+            buttercream: '#FDF69B',
+            coralRose: '#D85C8A',
+            deepRose: '#B84370',
+            sage: '#226F54',
+            ink: '#2B2125',
+            mutedInk: '#634E57'
+          },
+          fontFamily: {
+            festival: ['"Playfair Display"', 'Georgia', 'serif'],
+            groovy: ['"Lora"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 8px 24px -6px rgba(43, 33, 37, 0.08)',
+            'soft-lg': '0 18px 40px -12px rgba(43, 33, 37, 0.12)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-paper: #FFFAFA;
+      --bg-blush: #FFF0F6;
+      --pink-petal: #F7B7D6;
+      --yellow-butter: #FDF69B;
+      --rose-coral: #D85C8A;
+      --ink: #2B2125;
+      --sage: #226F54;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: 'DM Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle paper grain */
+    .paper-grain::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.02;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Seamless blend for the white background of bloomlogo.png */
+    .bloom-logo-blend {
+      mix-blend-mode: multiply;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Refined Editorial Cards & Buttons */
+    .fest-card {
+      border: 1px solid rgba(43, 33, 37, 0.14);
+      box-shadow: 0 8px 24px -6px rgba(43, 33, 37, 0.07);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .fest-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px -10px rgba(43, 33, 37, 0.12);
+      border-color: rgba(216, 92, 138, 0.35);
+    }
+
+    .fest-btn {
+      border: 1px solid rgba(43, 33, 37, 0.22);
+      box-shadow: 0 4px 12px -4px rgba(43, 33, 37, 0.12);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+    .fest-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px -6px rgba(43, 33, 37, 0.16);
+    }
+    .fest-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 6px -2px rgba(43, 33, 37, 0.12);
+    }
+
+    /* Continuous Festival Marquee Ticker */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Splash Gate Transition */
+    #splash-screen {
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.65s;
+    }
+    #splash-screen.fade-out {
+      opacity: 0;
+      transform: translateY(-100%);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Ticket Stub Perforation Divider */
+    .ticket-divider {
+      border-top: 1px dashed rgba(43, 33, 37, 0.22);
+      position: relative;
+    }
+    .ticket-divider::before,
+    .ticket-divider::after {
+      content: "";
+      position: absolute;
+      top: -10px;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      background-color: #FFFAFA;
+      border: 1px solid rgba(43, 33, 37, 0.16);
+    }
+    .ticket-divider::before { left: -38px; }
+    .ticket-divider::after { right: -38px; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #FFF0F6; border-left: 1px solid rgba(43, 33, 37, 0.08); }
+    ::-webkit-scrollbar-thumb { background: rgba(216, 92, 138, 0.55); border-radius: 999px; }
+  </style>
+</head>
+<body class="paper-grain antialiased selection:bg-buttercream selection:text-ink">
+
+  <!-- =========================================================
+       1. FESTIVAL GATE SPLASH SCREEN
+       ========================================================= -->
+  <div id="splash-screen" class="fixed inset-0 z-[100] flex flex-col items-center justify-between bg-[#FFF0F6] border-b border-ink/15 p-6 sm:p-10">
+    <div class="w-full max-w-5xl flex items-center justify-between text-xs font-medium tracking-[0.12em] text-mutedInk border-b border-ink/15 pb-3">
+      <span>NYC Parks • Permit #BL-2027</span>
+      <span>Sheep Meadow • Central Park</span>
+    </div>
+
+    <div class="flex flex-col items-center text-center my-auto max-w-xl w-full">
+      <span class="inline-block bg-white/90 border border-ink/15 shadow-soft px-4 py-1.5 rounded-full text-xs font-medium tracking-[0.12em] text-coralRose mb-4">
+        Spring Edition • 2027
+      </span>
+
+      <img 
+        src="bloomlogo.png" 
+        alt="BLOOM Festival Logo" 
+        class="w-72 sm:w-96 md:w-[27rem] h-auto bloom-logo-blend"
+        data-bloom-logo-img
+      />
+
+      <p class="mt-2 font-sans text-xs sm:text-sm font-semibold uppercase tracking-[0.26em] text-coralRose">
+        Music &amp; Arts Festival
+      </p>
+      <p class="mt-2 font-groovy italic text-2xl sm:text-3xl text-ink">
+        March 20–21, 2027 • New York City
+      </p>
+
+      <button id="skip-splash" class="mt-8 fest-btn rounded-full bg-buttercream hover:bg-blushPink text-ink font-sans font-medium text-sm px-8 py-3.5">
+        Enter Festival Grounds →
+      </button>
+    </div>
+
+    <div class="w-full max-w-5xl flex items-center justify-between text-xs font-medium text-mutedInk border-t border-ink/15 pt-3">
+      <span>Doors 12:00 PM Daily</span>
+      <span>All Ages Welcome</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. TOP FESTIVAL TICKER + STICKY HEADER
+       ========================================================= -->
+  <div class="bg-[#FFF0F6] text-ink text-xs font-medium tracking-[0.06em] py-2 overflow-hidden border-b border-ink/15">
+    <div class="animate-marquee">
+      <span class="mx-6">✿ March 20–21, 2027 • Sheep Meadow, Central Park NYC</span>
+      <span class="mx-6 text-coralRose">• Tier 1 Weekend Passes On Sale Now</span>
+      <span class="mx-6">✿ Three Open-Air Stages • 31+ Artists • Spring Blossom Season</span>
+      <span class="mx-6 text-coralRose">• Set Times &amp; Official Posters Released</span>
+      <span class="mx-6">✿ March 20–21, 2027 • Sheep Meadow, Central Park NYC</span>
+      <span class="mx-6 text-coralRose">• Tier 1 Weekend Passes On Sale Now</span>
+      <span class="mx-6">✿ Three Open-Air Stages • 31+ Artists • Spring Blossom Season</span>
+      <span class="mx-6 text-coralRose">• Set Times &amp; Official Posters Released</span>
+    </div>
+  </div>
+
+  <header id="navbar" class="sticky top-0 z-50 bg-[#FFFAFA]/95 backdrop-blur-md border-b border-ink/15 px-4 sm:px-6 lg:px-8">
+    <nav class="max-w-7xl mx-auto py-3 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 group" aria-label="BLOOM Festival Home">
+        <img 
+          src="bloomlogo.png" 
+          alt="BLOOM" 
+          class="h-9 sm:h-11 w-auto bloom-logo-blend transition-transform duration-200 group-hover:scale-105"
+          data-bloom-logo-img
+        />
+        <span class="hidden sm:inline-block bg-blushPaper border border-ink/15 rounded-full px-3 py-0.5 text-xs font-medium text-mutedInk">
+          NYC ’27
+        </span>
+      </a>
+
+      <!-- Navigation Links -->
+      <div class="hidden md:flex items-center gap-6 lg:gap-7 text-sm font-medium text-ink">
+        <a href="#posters" class="hover:text-coralRose underline-offset-4 hover:underline">Official Posters</a>
+        <a href="#story" class="hover:text-coralRose underline-offset-4 hover:underline">Why BLOOM</a>
+        <a href="#schedule" class="hover:text-coralRose underline-offset-4 hover:underline">Stage Grid &amp; Times</a>
+        <a href="#experience" class="hover:text-coralRose underline-offset-4 hover:underline">Stages &amp; Grounds</a>
+        <a href="#tickets" class="hover:text-coralRose underline-offset-4 hover:underline">Passes</a>
+        <a href="#faq" class="hover:text-coralRose underline-offset-4 hover:underline">Gates &amp; Info</a>
+      </div>
+
+      <!-- Box Office CTA -->
+      <div class="flex items-center gap-2.5">
+        <button onclick="openCheckoutModal('weekend')" class="fest-btn rounded-full bg-coralRose hover:bg-deepRose text-white border-transparent font-sans font-medium text-sm px-5 py-2.5">
+          Buy Passes
+        </button>
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-full border border-ink/20 bg-blushPaper text-ink">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden pb-5 pt-2 border-t border-ink/15">
+      <div class="flex flex-col space-y-2 text-center font-sans font-medium text-sm">
+        <a href="#posters" class="mobile-nav-link py-2.5 rounded-xl hover:bg-blushPink/35">Official Posters</a>
+        <a href="#story" class="mobile-nav-link py-2.5 rounded-xl hover:bg-blushPink/35">Why BLOOM</a>
+        <a href="#schedule" class="mobile-nav-link py-2.5 rounded-xl hover:bg-blushPink/35">Stage Grid &amp; Times</a>
+        <a href="#experience" class="mobile-nav-link py-2.5 rounded-xl hover:bg-blushPink/35">Stages &amp; Grounds</a>
+        <a href="#tickets" class="mobile-nav-link py-2.5 rounded-xl hover:bg-blushPink/35">Weekend Passes</a>
+        <a href="#faq" class="mobile-nav-link py-2.5 rounded-xl hover:bg-blushPink/35">Gates &amp; Info</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       3. FESTIVAL POSTER HERO SECTION
+       ========================================================= -->
+  <section id="top" class="relative bg-[#FFF0F6] border-b border-ink/15 pt-14 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6 overflow-hidden">
+    <canvas id="petal-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <div class="relative z-10 max-w-5xl mx-auto text-center flex flex-col items-center">
+      <!-- Date & Venue Pill -->
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-white/90 border border-ink/15 shadow-soft rounded-full px-5 py-1.5 mb-7">
+        <span class="w-2 h-2 rounded-full bg-coralRose"></span>
+        <span class="text-xs sm:text-sm font-medium tracking-[0.04em] text-ink">
+          March 20–21, 2027 • Sheep Meadow, Central Park, NYC
+        </span>
+      </div>
+
+      <!-- Custom BLOOM Logo Centerpiece -->
+      <h1 class="sr-only">BLOOM FESTIVAL — March 20–21, 2027 • Sheep Meadow, Central Park, New York City</h1>
+      <div class="relative w-full max-w-3xl mx-auto px-2">
+        <img 
+          src="bloomlogo.png" 
+          alt="BLOOM Festival Official Logo" 
+          class="w-full max-w-xl sm:max-w-2xl md:max-w-3xl mx-auto h-auto bloom-logo-blend"
+          data-bloom-logo-img
+        />
+        <div class="mt-3 inline-block bg-white/85 border border-ink/15 rounded-full px-5 py-1.5 shadow-soft">
+          <p class="font-sans text-xs sm:text-sm font-semibold uppercase tracking-[0.26em] text-mutedInk">
+            Festival • New York City
+          </p>
+        </div>
+      </div>
+
+      <p class="mt-7 max-w-2xl font-groovy italic text-2xl sm:text-3xl text-ink leading-relaxed">
+        Two spring days of live pop, R&amp;B, Latin, K-pop, and dance under the blossoms in Central Park.
+      </p>
+
+      <!-- Action Bar -->
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto">
+        <a href="#posters" class="w-full sm:w-auto fest-btn rounded-full bg-coralRose hover:bg-deepRose text-white border-transparent font-sans font-medium text-sm px-8 py-3.5">
+          Official Posters
+        </a>
+        <a href="#story" class="w-full sm:w-auto fest-btn rounded-full bg-white hover:bg-blushPaper text-ink font-sans font-medium text-sm px-8 py-3.5">
+          Why BLOOM
+        </a>
+        <a href="#schedule" class="w-full sm:w-auto fest-btn rounded-full bg-buttercream/90 hover:bg-blushPink text-ink font-sans font-medium text-sm px-8 py-3.5">
+          Stage Grid &amp; Times
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. OFFICIAL PRINT POSTERS (poster1.jpg & poster2.jpg)
+       ========================================================= -->
+  <section id="posters" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#FFFAFA] border-b border-ink/15">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div>
+          <span class="inline-block bg-blushPaper border border-ink/15 rounded-full px-4 py-1 text-xs font-medium tracking-[0.08em] text-coralRose">
+            2027 Print Editions
+          </span>
+          <h2 class="mt-4 font-festival font-semibold text-4xl sm:text-5xl tracking-tight text-ink">
+            Official Posters
+          </h2>
+        </div>
+        <p class="max-w-md font-groovy italic text-xl sm:text-2xl text-mutedInk">
+          Select either poster to view the artwork and billing in full or download a copy.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-stretch">
+        <!-- POSTER 1: poster1.jpg -->
+        <div class="flex flex-col">
+          <div onclick="openPosterLightbox('main')" class="group cursor-pointer relative flex-1 fest-card bg-white rounded-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-5 py-3 bg-blushPaper/70 border-b border-ink/10 text-xs font-medium text-mutedInk">
+              <span>Edition 01 • Announcement</span>
+              <span class="font-mono">poster1.jpg</span>
+            </div>
+
+            <div class="relative w-full aspect-[3/4] overflow-hidden bg-blushPaper/50 flex items-center justify-center">
+              <img 
+                src="poster1.jpg" 
+                alt="BLOOM Festival 2027 Main Announcement Poster" 
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+              <div class="hidden p-8 text-center flex flex-col items-center justify-center">
+                <img src="bloomlogo.png" alt="BLOOM" class="w-56 h-auto bloom-logo-blend mb-2" data-bloom-logo-img />
+                <p class="font-sans text-xs font-semibold uppercase tracking-[0.26em] text-coralRose">Festival</p>
+                <p class="mt-4 font-groovy italic font-medium text-2xl text-ink">March 20–21, 2027</p>
+                <p class="text-sm text-mutedInk">Sheep Meadow, Central Park, NYC</p>
+              </div>
+
+              <div class="absolute bottom-4 inset-x-0 flex justify-center pointer-events-none">
+                <span class="bg-white/95 border border-ink/15 shadow-soft rounded-full px-4 py-1.5 text-xs font-sans font-medium text-ink group-hover:bg-coralRose group-hover:text-white transition-colors">
+                  View Full Poster ↗
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex items-center justify-between gap-4 px-1">
+            <div>
+              <h3 class="font-festival font-semibold text-2xl text-ink">Main Announcement</h3>
+              <p class="text-xs font-normal text-mutedInk">Central Park Spring Teaser</p>
+            </div>
+            <a href="poster1.jpg" download="poster1.jpg" onclick="notifyPosterDownload('poster1.jpg')" class="fest-btn rounded-full bg-white hover:bg-blushPaper text-ink text-xs font-medium px-4 py-2">
+              Save JPG
+            </a>
+          </div>
+        </div>
+
+        <!-- POSTER 2: poster2.jpg -->
+        <div class="flex flex-col">
+          <div onclick="openPosterLightbox('lineup')" class="group cursor-pointer relative flex-1 fest-card bg-white rounded-2xl overflow-hidden">
+            <div class="flex items-center justify-between px-5 py-3 bg-blushPaper/70 border-b border-ink/10 text-xs font-medium text-mutedInk">
+              <span>Edition 02 • Official Lineup</span>
+              <span class="font-mono">poster2.jpg</span>
+            </div>
+
+            <div class="relative w-full aspect-[3/4] overflow-hidden bg-white flex items-center justify-center">
+              <img 
+                src="poster2.jpg" 
+                alt="BLOOM Festival 2027 Official Lineup Poster" 
+                onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+              <div class="hidden p-6 text-center flex flex-col items-center justify-center">
+                <img src="bloomlogo.png" alt="BLOOM" class="w-44 h-auto bloom-logo-blend mb-2" data-bloom-logo-img />
+                <p class="text-xs font-medium tracking-[0.06em] text-mutedInk">March 20–21, 2027 • Sheep Meadow, NYC</p>
+                <p class="mt-3 font-festival font-semibold text-xl text-coralRose">Sabrina Carpenter • Justin Bieber • SZA</p>
+                <p class="mt-1 text-xs font-normal text-ink">Bad Bunny • Bruno Mars • Post Malone • &amp; More</p>
+              </div>
+
+              <div class="absolute bottom-4 inset-x-0 flex justify-center pointer-events-none">
+                <span class="bg-white/95 border border-ink/15 shadow-soft rounded-full px-4 py-1.5 text-xs font-sans font-medium text-ink group-hover:bg-coralRose group-hover:text-white transition-colors">
+                  View Full Lineup ↗
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex items-center justify-between gap-4 px-1">
+            <div>
+              <h3 class="font-festival font-semibold text-2xl text-ink">Official Lineup Poster</h3>
+              <p class="text-xs font-normal text-mutedInk">Complete 31-Artist Roster</p>
+            </div>
+            <a href="poster2.jpg" download="poster2.jpg" onclick="notifyPosterDownload('poster2.jpg')" class="fest-btn rounded-full bg-white hover:bg-blushPaper text-ink text-xs font-medium px-4 py-2">
+              Save JPG
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. HISTORY & ORIGIN STORY: WHY BLOOM CAME TO BE
+       ========================================================= -->
+  <section id="story" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#FFF0F6] border-b border-ink/15">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Left Story Narrative -->
+        <div class="lg:col-span-7 bg-white border border-ink/15 shadow-soft-lg rounded-2xl p-7 sm:p-10">
+          <span class="inline-block bg-blushPaper border border-ink/15 rounded-full px-4 py-1 text-xs font-medium tracking-[0.08em] text-coralRose">
+            Origin &amp; Creative Concept
+          </span>
+
+          <h2 class="mt-5 font-festival font-semibold text-4xl sm:text-5xl text-ink leading-tight">
+            Why BLOOM Came to Be
+          </h2>
+
+          <p class="mt-4 font-groovy italic text-xl sm:text-2xl text-coralRose leading-relaxed">
+            “Every genre and artist adds a distinct color and shape to the gathering—just as flowers open in different hues and forms.”
+          </p>
+
+          <div class="mt-6 space-y-4 text-sm sm:text-base text-ink leading-relaxed">
+            <p>
+              <strong>BLOOM</strong> was imagined as a spring gathering in the heart of New York City when winter starts giving way to color and motion. Instead of boxing a festival into one sound or subculture, BLOOM brings together <strong>K-pop, Pop, R&amp;B, indie, funk, hip-hop, and electronic music</strong> on shared park grounds so listeners can discover new sounds side by side.
+            </p>
+            <p>
+              The name and visual identity grow out of <strong>development, discovery, individuality, and self-expression</strong>. Just like a garden in full spring, no two blooms look identical—each artist brings their own rhythm, story, and energy, making the whole weekend feel alive, personal, and open to everyone who walks through the gates.
+            </p>
+          </div>
+
+          <!-- Genre Spectrum Chips -->
+          <div class="mt-7 pt-6 border-t border-ink/10">
+            <p class="text-xs font-medium uppercase tracking-[0.12em] text-mutedInk mb-3">
+              Sounds in Full Bloom
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs font-medium px-3.5 py-1 rounded-full bg-blushPaper border border-ink/10 text-ink">K-Pop</span>
+              <span class="text-xs font-medium px-3.5 py-1 rounded-full bg-buttercream/70 border border-ink/10 text-ink">Pop</span>
+              <span class="text-xs font-medium px-3.5 py-1 rounded-full bg-blushPaper/70 border border-ink/10 text-ink">R&amp;B</span>
+              <span class="text-xs font-medium px-3.5 py-1 rounded-full bg-[#FFFAFA] border border-ink/10 text-ink">Indie</span>
+              <span class="text-xs font-medium px-3.5 py-1 rounded-full bg-buttercream/60 border border-ink/10 text-ink">Funk</span>
+              <span class="text-xs font-medium px-3.5 py-1 rounded-full bg-blushPaper border border-ink/10 text-ink">Hip-Hop</span>
+              <span class="text-xs font-medium px-3.5 py-1 rounded-full bg-[#FFFAFA] border border-ink/10 text-ink">Electronic</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 4 Pillars Grid -->
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+          <div class="fest-card bg-white rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-medium text-coralRose">01 • Growth</span>
+              <span class="text-xs text-mutedInk">✿</span>
+            </div>
+            <h3 class="font-festival font-semibold text-2xl text-ink">Development</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-mutedInk leading-relaxed">
+              Celebrating artists and listeners as they evolve, experiment, and step into new creative eras each spring.
+            </p>
+          </div>
+
+          <div class="fest-card bg-[#FFFEF5] rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-medium text-sage">02 • Exploration</span>
+              <span class="text-xs text-mutedInk">✦</span>
+            </div>
+            <h3 class="font-festival font-semibold text-2xl text-ink">Discovery</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-mutedInk leading-relaxed">
+              Wandering from one stage or sound to another and finding a new favorite voice or beat you didn’t expect.
+            </p>
+          </div>
+
+          <div class="fest-card bg-white rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-medium text-coralRose">03 • Variety</span>
+              <span class="text-xs text-mutedInk">❀</span>
+            </div>
+            <h3 class="font-festival font-semibold text-2xl text-ink">Individuality</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-mutedInk leading-relaxed">
+              Every genre and performer keeps its own distinct texture—shaping a diverse garden rather than a single mold.
+            </p>
+          </div>
+
+          <div class="fest-card bg-[#FFFAFA] rounded-2xl p-5">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-medium text-sage">04 • Freedom</span>
+              <span class="text-xs text-mutedInk">✧</span>
+            </div>
+            <h3 class="font-festival font-semibold text-2xl text-ink">Self-Expression</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-mutedInk leading-relaxed">
+              A welcoming space in Central Park to dress boldly, sing loud, and show up exactly as you are.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. STAGE GRID & SET TIMES SECTION (WHERE & WHEN ARTISTS PERFORM)
+       ========================================================= -->
+  <section id="schedule" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#FFFAFA] border-b border-ink/15">
+    <div class="max-w-7xl mx-auto">
+      <!-- Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="inline-block bg-blushPaper border border-ink/15 rounded-full px-4 py-1 text-xs font-medium tracking-[0.08em] text-coralRose">
+            Where &amp; When • March 20–21, 2027
+          </span>
+          <h2 class="mt-4 font-festival font-semibold text-4xl sm:text-5xl tracking-tight text-ink">
+            Stage Grid &amp; Set Times
+          </h2>
+        </div>
+
+        <p class="max-w-md font-groovy italic text-xl sm:text-2xl text-mutedInk">
+          Filter by day or stage to browse set times and artist notes across Sheep Meadow, Central Park.
+        </p>
+      </div>
+
+      <!-- Day & Stage Filter Controls -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10 pb-6 border-b border-ink/15">
+        <!-- Day Tabs -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button data-day="all" class="day-tab active fest-btn rounded-full px-5 py-2 text-xs font-medium bg-ink text-buttercream">All Weekend</button>
+          <button data-day="saturday" class="day-tab fest-btn rounded-full px-5 py-2 text-xs font-medium bg-white text-ink hover:bg-blushPaper">Saturday · Mar 20</button>
+          <button data-day="sunday" class="day-tab fest-btn rounded-full px-5 py-2 text-xs font-medium bg-white text-ink hover:bg-blushPaper">Sunday · Mar 21</button>
+        </div>
+
+        <!-- Stage Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button data-stage="all" class="stage-tag active text-xs px-3.5 py-1.5 rounded-full bg-buttercream/80 text-ink font-medium border border-ink/15">All 3 Stages</button>
+          <button data-stage="Cherry Blossom Main" class="stage-tag text-xs px-3.5 py-1.5 rounded-full bg-white text-ink font-normal border border-ink/15 hover:bg-blushPaper">Cherry Blossom Main</button>
+          <button data-stage="Botanical Glasshouse" class="stage-tag text-xs px-3.5 py-1.5 rounded-full bg-white text-ink font-normal border border-ink/15 hover:bg-blushPaper">Botanical Glasshouse</button>
+          <button data-stage="Sunset Meadow Stage" class="stage-tag text-xs px-3.5 py-1.5 rounded-full bg-white text-ink font-normal border border-ink/15 hover:bg-blushPaper">Sunset Meadow Stage</button>
+        </div>
+      </div>
+
+      <!-- Main Split: Stage Grid on Left / Selected Artist Set Card on Right -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Stage Grid Columns / Cards -->
+        <div class="lg:col-span-8">
+          <div id="stage-grid-container" class="space-y-8"></div>
+
+          <!-- Empty State -->
+          <div id="schedule-empty" class="hidden bg-white border border-ink/15 shadow-soft rounded-2xl p-10 text-center">
+            <p class="font-festival font-semibold text-2xl text-ink">No sets match those filters</p>
+            <button onclick="resetScheduleFilters()" class="mt-4 fest-btn rounded-full bg-coralRose text-white border-transparent text-xs font-medium px-5 py-2.5">Show All Set Times</button>
+          </div>
+        </div>
+
+        <!-- Sticky Selected Artist Set Card -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 bg-white border border-ink/15 shadow-soft-lg rounded-2xl overflow-hidden">
+          <div class="bg-blushPaper/80 border-b border-ink/10 p-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span id="preview-day-badge" class="bg-white border border-ink/15 rounded-full text-ink text-xs font-medium px-3 py-1">Saturday · Mar 20</span>
+              <span id="preview-genre-badge" class="bg-buttercream/80 border border-ink/15 rounded-full text-ink text-xs font-medium px-3 py-1">Pop &amp; R&amp;B</span>
+            </div>
+
+            <span id="preview-tier-label" class="text-xs font-medium text-coralRose">Headliner</span>
+            <h3 id="preview-name" class="font-festival font-semibold text-3xl sm:text-4xl text-ink leading-tight mt-0.5">
+              Sabrina Carpenter
+            </h3>
+          </div>
+
+          <div class="p-6">
+            <!-- Stage Location & Set Time Highlight Box -->
+            <div class="bg-[#FFFAFA] border border-ink/12 rounded-xl p-4 space-y-2.5">
+              <div class="flex items-center justify-between text-xs font-medium">
+                <span class="text-mutedInk">Stage</span>
+                <span id="preview-stage" class="text-sage font-semibold">Cherry Blossom Main</span>
+              </div>
+              <div class="flex items-center justify-between text-xs font-medium pt-2.5 border-t border-ink/10">
+                <span class="text-mutedInk">Set Time</span>
+                <span id="preview-time" class="bg-blushPaper border border-ink/10 rounded-full px-3 py-0.5 text-ink">8:45 PM – 10:00 PM</span>
+              </div>
+              <div class="flex items-center justify-between text-xs font-medium pt-2.5 border-t border-ink/10">
+                <span class="text-mutedInk">Location</span>
+                <span id="preview-location" class="text-ink">South Lawn • West 66th St</span>
+              </div>
+            </div>
+
+            <p id="preview-bio" class="mt-4 text-sm text-mutedInk leading-relaxed">
+              Theatrical pop hooks, vintage glamour, and a custom floral stage set under the Central Park skyline.
+            </p>
+
+            <div id="preview-vibes" class="mt-4 flex flex-wrap gap-2">
+              <span class="text-xs font-medium px-3 py-1 rounded-full bg-blushPaper border border-ink/10 text-ink">Golden-Hour Pop</span>
+              <span class="text-xs font-medium px-3 py-1 rounded-full bg-buttercream/70 border border-ink/10 text-ink">Live Strings</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. CENTRAL PARK STAGES & GROUNDS
+       ========================================================= -->
+  <section id="experience" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#FFF0F6] border-b border-ink/15">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div>
+          <span class="inline-block bg-white/85 border border-ink/15 rounded-full px-4 py-1 text-xs font-medium tracking-[0.08em] text-coralRose">
+            Sheep Meadow Map
+          </span>
+          <h2 class="mt-4 font-festival font-semibold text-4xl sm:text-5xl tracking-tight text-ink">
+            Stages &amp; Grounds
+          </h2>
+        </div>
+        <p class="max-w-md font-groovy italic text-xl sm:text-2xl text-mutedInk">
+          Three open-air stages, sixteen floral art installations, and local NYC food stalls across Central Park.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Stage 01 -->
+        <article class="fest-card bg-white rounded-2xl flex flex-col justify-between overflow-hidden">
+          <div>
+            <div class="bg-blushPaper/90 text-ink border-b border-ink/10 px-6 py-4 flex items-center justify-between">
+              <span class="font-sans font-semibold text-xs uppercase tracking-[0.14em] text-coralRose">Stage 01</span>
+              <span class="bg-white border border-ink/10 text-mutedInk rounded-full text-xs font-medium px-3 py-0.5">1:30 PM – 10:00 PM</span>
+            </div>
+            <div class="p-6 sm:p-7">
+              <h3 class="font-festival font-semibold text-3xl text-ink leading-snug">
+                Cherry Blossom Main
+              </h3>
+              <p class="mt-3 text-sm text-mutedInk leading-relaxed">
+                Our flagship meadow stage framed by spring blossoms and the Manhattan skyline, hosting headline sets from Sabrina Carpenter, Justin Bieber, SZA, and Bad Bunny.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-3.5 bg-[#FFFAFA] border-t border-ink/10 flex items-center justify-between text-xs font-medium text-sage">
+            <span>South Lawn</span>
+            <span>West 66th St Gate</span>
+          </div>
+        </article>
+
+        <!-- Stage 02 -->
+        <article class="fest-card bg-[#FFFEF7] rounded-2xl flex flex-col justify-between overflow-hidden">
+          <div>
+            <div class="bg-buttercream/70 text-ink border-b border-ink/10 px-6 py-4 flex items-center justify-between">
+              <span class="font-sans font-semibold text-xs uppercase tracking-[0.14em] text-sage">Stage 02</span>
+              <span class="bg-white border border-ink/10 text-mutedInk rounded-full text-xs font-medium px-3 py-0.5">2:00 PM – 8:45 PM</span>
+            </div>
+            <div class="p-6 sm:p-7">
+              <h3 class="font-festival font-semibold text-3xl text-ink leading-snug">
+                Botanical Glasshouse
+              </h3>
+              <p class="mt-3 text-sm text-mutedInk leading-relaxed">
+                An airy greenhouse pavilion filled with seasonal blooms and warm acoustics for intimate sets from Clairo, Laufey, RAYE, and Beabadoobee.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-3.5 bg-white border-t border-ink/10 flex items-center justify-between text-xs font-medium text-coralRose">
+            <span>East Grove</span>
+            <span>East 69th St Gate</span>
+          </div>
+        </article>
+
+        <!-- Stage 03 -->
+        <article class="fest-card bg-white rounded-2xl flex flex-col justify-between overflow-hidden">
+          <div>
+            <div class="bg-blushPink/45 text-ink border-b border-ink/10 px-6 py-4 flex items-center justify-between">
+              <span class="font-sans font-semibold text-xs uppercase tracking-[0.14em] text-coralRose">Stage 03 &amp; Walk</span>
+              <span class="bg-white border border-ink/10 text-mutedInk rounded-full text-xs font-medium px-3 py-0.5">1:45 PM – 8:45 PM</span>
+            </div>
+            <div class="p-6 sm:p-7">
+              <h3 class="font-festival font-semibold text-3xl text-ink leading-snug">
+                Sunset Meadow Stage
+              </h3>
+              <p class="mt-3 text-sm text-mutedInk leading-relaxed">
+                Afternoon dance, funk, and hip-hop sets from Calvin Harris, John Summit, and Karol G set beside floral sculptures and neighborhood culinary pop-ups.
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-3.5 bg-[#FFFAFA] border-t border-ink/10 flex items-center justify-between text-xs font-medium text-mutedInk">
+            <span>North Meadow</span>
+            <span>Art Walk &amp; Food</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. FESTIVAL PASSES
+       ========================================================= -->
+  <section id="tickets" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#FFFAFA] border-b border-ink/15">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="inline-block bg-blushPaper border border-ink/15 rounded-full px-4 py-1 text-xs font-medium tracking-[0.08em] text-coralRose">
+          Tier 1 Box Office
+        </span>
+        <h2 class="mt-4 font-festival font-semibold text-4xl sm:text-5xl tracking-tight text-ink">
+          2027 Festival Passes
+        </h2>
+        <p class="mt-2 font-groovy italic text-xl sm:text-2xl text-mutedInk">
+          Reserve your wristband for March 20–21, 2027 at Sheep Meadow.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+        <!-- Pass 1: Single Day -->
+        <div class="fest-card bg-white rounded-2xl p-7 flex flex-col justify-between overflow-hidden">
+          <div>
+            <div class="flex items-center justify-between text-xs font-medium">
+              <span class="text-sage">1-Day Wristband</span>
+              <span class="bg-blushPaper rounded-full px-3 py-0.5 text-mutedInk">Sat or Sun</span>
+            </div>
+            <h3 class="mt-3 font-festival font-semibold text-3xl text-ink">Single-Day Bloom</h3>
+            <div class="mt-4 flex items-baseline gap-1.5">
+              <span class="font-festival font-semibold text-5xl text-ink">$185</span>
+              <span class="text-xs font-normal text-mutedInk">+ fees</span>
+            </div>
+
+            <div class="my-6 ticket-divider"></div>
+
+            <ul class="space-y-2.5 text-sm text-mutedInk">
+              <li class="flex items-start gap-2">
+                <span class="text-coralRose">✿</span>
+                <span>Entry for Saturday Mar 20 or Sunday Mar 21</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-coralRose">✿</span>
+                <span>Access to all three Sheep Meadow stages</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-coralRose">✿</span>
+                <span>Complimentary filtered water refill stations</span>
+              </li>
+            </ul>
+          </div>
+          <button onclick="openCheckoutModal('single')" class="mt-8 w-full fest-btn rounded-full bg-white hover:bg-blushPaper text-ink font-sans font-medium text-sm py-3.5">
+            Select 1-Day Pass
+          </button>
+        </div>
+
+        <!-- Pass 2: 2-Day Weekend Pass (Most Popular) -->
+        <div class="fest-card bg-[#FFF8FB] rounded-2xl p-7 flex flex-col justify-between overflow-hidden relative md:-translate-y-2 border-coralRose/30">
+          <div class="bg-buttercream/85 border border-ink/10 text-ink rounded-full text-xs font-medium px-3.5 py-1 self-start mb-3">
+            Most Popular
+          </div>
+          <div>
+            <div class="flex items-center justify-between text-xs font-medium">
+              <span class="text-coralRose">2-Day GA</span>
+              <span class="bg-white border border-ink/10 rounded-full px-3 py-0.5 text-mutedInk">Mar 20–21</span>
+            </div>
+            <h3 class="mt-3 font-festival font-semibold text-3xl text-ink">2-Day Central Park</h3>
+            <div class="mt-4 flex items-baseline gap-1.5">
+              <span class="font-festival font-semibold text-5xl text-ink">$335</span>
+              <span class="text-xs font-normal text-mutedInk">+ fees</span>
+            </div>
+
+            <div class="my-6 ticket-divider"></div>
+
+            <ul class="space-y-2.5 text-sm text-mutedInk">
+              <li class="flex items-start gap-2">
+                <span class="text-coralRose">✿</span>
+                <span>Both Saturday &amp; Sunday across all stages</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-coralRose">✿</span>
+                <span>Access to The Botanical Glasshouse</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-coralRose">✿</span>
+                <span>West 67th St Central Park entry</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-coralRose">✿</span>
+                <span>Woven 2027 blossom festival wristband</span>
+              </li>
+            </ul>
+          </div>
+          <button onclick="openCheckoutModal('weekend')" class="mt-8 w-full fest-btn rounded-full bg-coralRose hover:bg-deepRose text-white border-transparent font-sans font-medium text-sm py-3.5">
+            Select 2-Day Pass
+          </button>
+        </div>
+
+        <!-- Pass 3: Golden Petal VIP -->
+        <div class="fest-card bg-white rounded-2xl p-7 flex flex-col justify-between overflow-hidden">
+          <div>
+            <div class="flex items-center justify-between text-xs font-medium">
+              <span class="text-ink">2-Day VIP</span>
+              <span class="bg-buttercream/70 rounded-full px-3 py-0.5 text-mutedInk">Limited</span>
+            </div>
+            <h3 class="mt-3 font-festival font-semibold text-3xl text-ink">Golden Petal VIP</h3>
+            <div class="mt-4 flex items-baseline gap-1.5">
+              <span class="font-festival font-semibold text-5xl text-ink">$645</span>
+              <span class="text-xs font-normal text-mutedInk">+ fees</span>
+            </div>
+
+            <div class="my-6 ticket-divider"></div>
+
+            <ul class="space-y-2.5 text-sm text-mutedInk">
+              <li class="flex items-start gap-2">
+                <span class="text-coralRose">✿</span>
+                <span>Elevated viewing decks near the main meadow</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-coralRose">✿</span>
+                <span>Shaded garden lounge &amp; private restrooms</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-coralRose">✿</span>
+                <span>Dedicated VIP Central Park entrance lane</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-coralRose">✿</span>
+                <span>Numbered 2027 festival print</span>
+              </li>
+            </ul>
+          </div>
+          <button onclick="openCheckoutModal('vip')" class="mt-8 w-full fest-btn rounded-full bg-blushPaper hover:bg-blushPink text-ink font-sans font-medium text-sm py-3.5">
+            Select VIP Pass
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       9. FESTIVAL GATES & FAQ
+       ========================================================= -->
+  <section id="faq" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#FFF0F6] border-b border-ink/15">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="inline-block bg-white/85 border border-ink/15 rounded-full px-4 py-1 text-xs font-medium tracking-[0.08em] text-coralRose">
+          Know Before You Go
+        </span>
+        <h2 class="mt-4 font-festival font-semibold text-4xl sm:text-5xl text-ink">
+          Gates &amp; Festival Info
+        </h2>
+      </div>
+
+      <div class="space-y-4">
+        <details class="group fest-card bg-white rounded-2xl p-5">
+          <summary class="flex items-center justify-between cursor-pointer font-festival font-semibold text-xl sm:text-2xl text-ink list-none">
+            <span>Which Central Park entrances lead to Sheep Meadow?</span>
+            <span class="w-7 h-7 rounded-full bg-blushPaper border border-ink/10 flex items-center justify-center text-ink font-sans text-sm font-medium transition-transform duration-200 group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 pt-3 border-t border-ink/10 text-sm text-mutedInk leading-relaxed">
+            Festival gates are located at West 67th Street &amp; Central Park West and East 69th Street &amp; Fifth Avenue. Nearby subway stops include 59th St–Columbus Circle (A/B/C/D/1) and 72nd St (B/C).
+          </p>
+        </details>
+
+        <details class="group fest-card bg-white rounded-2xl p-5">
+          <summary class="flex items-center justify-between cursor-pointer font-festival font-semibold text-xl sm:text-2xl text-ink list-none">
+            <span>What are the hours and curfew for March 20–21, 2027?</span>
+            <span class="w-7 h-7 rounded-full bg-blushPaper border border-ink/10 flex items-center justify-center text-ink font-sans text-sm font-medium transition-transform duration-200 group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 pt-3 border-t border-ink/10 text-sm text-mutedInk leading-relaxed">
+            Gates open at 12:00 PM on both days, with evening headliners wrapping by 10:00 PM in accordance with park sound guidelines.
+          </p>
+        </details>
+
+        <details class="group fest-card bg-white rounded-2xl p-5">
+          <summary class="flex items-center justify-between cursor-pointer font-festival font-semibold text-xl sm:text-2xl text-ink list-none">
+            <span>Can I bring a small blanket or refillable bottle?</span>
+            <span class="w-7 h-7 rounded-full bg-blushPaper border border-ink/10 flex items-center justify-center text-ink font-sans text-sm font-medium transition-transform duration-200 group-open:rotate-45">+</span>
+          </summary>
+          <p class="mt-3 pt-3 border-t border-ink/10 text-sm text-mutedInk leading-relaxed">
+            Yes—compact picnic blankets and empty reusable water bottles are welcome. Filtered water stations are available throughout the grounds.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       10. FOOTER
+       ========================================================= -->
+  <footer class="bg-[#FFFAFA] pt-14 pb-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-ink/15">
+        <div class="md:col-span-5">
+          <a href="#top" class="inline-flex items-center gap-3 group" aria-label="BLOOM Top">
+            <img 
+              src="bloomlogo.png" 
+              alt="BLOOM Festival Logo" 
+              class="h-12 sm:h-14 w-auto bloom-logo-blend"
+              data-bloom-logo-img
+            />
+            <span class="bg-blushPaper border border-ink/15 rounded-full px-3 py-0.5 text-xs font-medium text-mutedInk">
+              2027
+            </span>
+          </a>
+          <p class="mt-4 text-sm text-mutedInk max-w-sm leading-relaxed">
+            March 20–21, 2027 • Sheep Meadow, Central Park, NYC.<br/>
+            Two days of live music, spring blossoms, and public park art.
+          </p>
+        </div>
+
+        <div class="md:col-span-3">
+          <h4 class="font-sans font-semibold text-xs uppercase tracking-[0.14em] text-ink mb-4">Directory</h4>
+          <ul class="space-y-2 text-sm font-normal text-mutedInk">
+            <li><a href="#posters" class="hover:text-coralRose">Official Posters</a></li>
+            <li><a href="#story" class="hover:text-coralRose">Why BLOOM</a></li>
+            <li><a href="#schedule" class="hover:text-coralRose">Stage Grid &amp; Times</a></li>
+            <li><a href="#experience" class="hover:text-coralRose">Stages &amp; Grounds</a></li>
+            <li><a href="#tickets" class="hover:text-coralRose">Passes &amp; VIP</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4">
+          <h4 class="font-sans font-semibold text-xs uppercase tracking-[0.14em] text-ink mb-2">Set Time Alerts</h4>
+          <p class="text-sm text-mutedInk mb-4">Receive schedule releases and gate notes by email.</p>
+          <form id="newsletter-form" class="flex flex-col sm:flex-row gap-2.5">
+            <input 
+              type="email" 
+              id="newsletter-email" 
+              required 
+              placeholder="you@email.com" 
+              class="flex-1 rounded-full bg-white border border-ink/20 px-4 py-2.5 text-sm text-ink placeholder:text-mutedInk focus:outline-none focus:border-coralRose"
+            />
+            <button type="submit" class="fest-btn rounded-full bg-ink text-buttercream hover:bg-coralRose hover:text-white border-transparent text-xs font-medium px-5 py-3">
+              Join
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-normal text-mutedInk">
+        <p>© 2027 BLOOM Festival • Central Park, New York City</p>
+        <div class="flex items-center gap-6">
+          <a href="#top" class="hover:text-coralRose">Accessibility</a>
+          <a href="#top" class="hover:text-coralRose">Sustainability</a>
+          <a href="#top" class="hover:text-coralRose">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       LOCAL ASSET LOADER (FOR PREVIEWING bloomlogo.png LOCALLY)
+       ========================================================= -->
+  <div id="local-asset-loader" class="fixed bottom-5 left-5 z-[52]">
+    <label class="cursor-pointer inline-flex items-center gap-2 rounded-full bg-white/95 hover:bg-blushPaper border border-ink/15 shadow-soft px-4 py-2 text-xs font-medium text-ink">
+      <span class="w-2 h-2 rounded-full bg-coralRose"></span>
+      <span>Load Local <code class="font-mono text-coralRose">bloomlogo.png</code></span>
+      <input type="file" accept="image/*" class="hidden" onchange="handleLocalLogoUpload(event)" />
+    </label>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION
+       ========================================================= -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-[60] max-w-sm bg-white text-ink px-5 py-4 border border-ink/15 rounded-2xl shadow-soft-lg flex items-center gap-3 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <span class="w-6 h-6 rounded-full bg-blushPaper text-coralRose flex items-center justify-center text-xs font-bold shrink-0">✓</span>
+    <p id="toast-message" class="text-xs font-medium">Done!</p>
+  </div>
+
+  <!-- =========================================================
+       POSTER LIGHTBOX MODAL
+       ========================================================= -->
+  <div id="poster-lightbox" class="fixed inset-0 z-[80] hidden items-center justify-center bg-ink/50 backdrop-blur-xs p-4 sm:p-6">
+    <div class="relative w-full max-w-4xl max-h-[90vh] bg-white border border-ink/15 shadow-soft-lg rounded-2xl flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-ink/10 bg-blushPaper/70">
+        <h3 id="lightbox-title" class="font-festival font-semibold text-lg sm:text-xl text-ink truncate pr-4">Official Poster</h3>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="lightbox-zoom-btn" onclick="togglePosterZoom()" class="fest-btn rounded-full bg-white px-3.5 py-1 text-xs font-medium text-ink">
+            Zoom +
+          </button>
+          <a id="lightbox-download-link" href="poster1.jpg" download="poster1.jpg" class="fest-btn rounded-full bg-coralRose text-white border-transparent px-3.5 py-1 text-xs font-medium">
+            Save JPG
+          </a>
+          <button onclick="closePosterLightbox()" aria-label="Close Poster Lightbox" class="w-8 h-8 rounded-full bg-white border border-ink/15 flex items-center justify-center text-ink text-sm">
+            ✕
+          </button>
+        </div>
+      </div>
+      <div id="lightbox-body" class="flex-1 overflow-auto p-6 bg-[#FFF0F6]/70 flex items-center justify-center"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       BOX OFFICE CHECKOUT MODAL
+       ========================================================= -->
+  <div id="checkout-modal" class="fixed inset-0 z-[80] hidden items-center justify-center bg-ink/50 backdrop-blur-xs p-4 sm:p-6">
+    <div class="relative w-full max-w-lg bg-white border border-ink/15 shadow-soft-lg rounded-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-ink/10 bg-blushPaper/70">
+        <div>
+          <span class="text-xs font-medium text-coralRose">March 20–21, 2027 • NYC</span>
+          <h3 class="font-festival font-semibold text-2xl text-ink">Festival Box Office</h3>
+        </div>
+        <button onclick="closeCheckoutModal()" aria-label="Close Checkout" class="w-9 h-9 rounded-full bg-white border border-ink/15 flex items-center justify-center text-ink text-sm">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-6 space-y-3.5">
+        <div class="flex items-center justify-between bg-[#FFFAFA] border border-ink/12 rounded-xl p-4">
+          <div>
+            <p class="font-festival font-semibold text-xl text-ink">Single-Day Bloom</p>
+            <p class="text-xs font-normal text-mutedInk">$185 • Sat Mar 20 or Sun Mar 21</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button onclick="updateQty('single', -1)" class="w-8 h-8 rounded-full bg-white border border-ink/15 font-medium text-ink">−</button>
+            <span id="qty-single" class="w-5 text-center font-semibold text-sm text-ink">0</span>
+            <button onclick="updateQty('single', 1)" class="w-8 h-8 rounded-full bg-white border border-ink/15 font-medium text-ink">+</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between bg-blushPaper/65 border border-ink/12 rounded-xl p-4">
+          <div>
+            <p class="font-festival font-semibold text-xl text-ink">2-Day Central Park Pass</p>
+            <p class="text-xs font-normal text-mutedInk">$335 • Full Weekend GA</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button onclick="updateQty('weekend', -1)" class="w-8 h-8 rounded-full bg-white border border-ink/15 font-medium text-ink">−</button>
+            <span id="qty-weekend" class="w-5 text-center font-semibold text-sm text-ink">1</span>
+            <button onclick="updateQty('weekend', 1)" class="w-8 h-8 rounded-full bg-white border border-ink/15 font-medium text-ink">+</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between bg-[#FFFAFA] border border-ink/12 rounded-xl p-4">
+          <div>
+            <p class="font-festival font-semibold text-xl text-ink">Golden Petal VIP</p>
+            <p class="text-xs font-normal text-mutedInk">$645 • 2-Day VIP Viewing &amp; Lounge</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button onclick="updateQty('vip', -1)" class="w-8 h-8 rounded-full bg-white border border-ink/15 font-medium text-ink">−</button>
+            <span id="qty-vip" class="w-5 text-center font-semibold text-sm text-ink">0</span>
+            <button onclick="updateQty('vip', 1)" class="w-8 h-8 rounded-full bg-white border border-ink/15 font-medium text-ink">+</button>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-ink/12 space-y-1.5 text-sm">
+          <div class="flex justify-between text-mutedInk">
+            <span>Order (<span id="total-passes">1 pass</span>)</span>
+            <span id="checkout-subtotal">$335.00</span>
+          </div>
+          <div class="flex justify-between text-mutedInk">
+            <span>NYC Parks &amp; Ticketing Fees (8%)</span>
+            <span id="checkout-fees">$26.80</span>
+          </div>
+          <div class="flex justify-between font-sans font-semibold text-base text-ink pt-2 border-t border-ink/12">
+            <span>Total</span>
+            <span id="checkout-total">$361.80</span>
+          </div>
+        </div>
+
+        <button id="confirm-order-btn" onclick="completeReservation()" class="w-full fest-btn rounded-full bg-coralRose hover:bg-deepRose text-white border-transparent font-sans font-medium text-sm py-3.5">
+          Reserve Wristbands
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: STAGE GRID & SET TIMES + BOX OFFICE
+       ========================================================= -->
+  <script>
+    function handleLocalLogoUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const objectUrl = URL.createObjectURL(file);
+      document.querySelectorAll('[data-bloom-logo-img]').forEach(img => {
+        img.src = objectUrl;
+      });
+      showToast(`Loaded "${file.name}".`);
+    }
+
+    // Poster Lightbox
+    const posterLightbox = document.getElementById('poster-lightbox');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxBody = document.getElementById('lightbox-body');
+    const lightboxDownloadLink = document.getElementById('lightbox-download-link');
+    const lightboxZoomBtn = document.getElementById('lightbox-zoom-btn');
+    let isPosterZoomed = false;
+
+    function openPosterLightbox(type) {
+      isPosterZoomed = false;
+      lightboxZoomBtn.textContent = 'Zoom +';
+
+      if (type === 'main') {
+        lightboxTitle.textContent = 'Main Announcement Poster — poster1.jpg';
+        lightboxDownloadLink.href = 'poster1.jpg';
+        lightboxDownloadLink.setAttribute('download', 'poster1.jpg');
+        lightboxBody.innerHTML = `
+          <div class="w-full flex flex-col items-center justify-center">
+            <img 
+              id="lightbox-poster-img"
+              src="poster1.jpg" 
+              alt="BLOOM Festival Main Announcement Poster" 
+              onclick="togglePosterZoom()"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              class="max-h-[72vh] w-auto border border-ink/15 shadow-soft-lg rounded-xl cursor-zoom-in transition-all duration-200"
+            />
+            <div class="hidden p-10 text-center bg-white border border-ink/15 shadow-soft rounded-2xl">
+              <img src="bloomlogo.png" alt="BLOOM" class="w-72 mx-auto bloom-logo-blend mb-2" data-bloom-logo-img />
+              <p class="font-sans text-xs font-semibold uppercase tracking-[0.26em] text-coralRose">Festival</p>
+              <p class="mt-4 font-groovy italic font-medium text-3xl text-ink">March 20–21, 2027</p>
+              <p class="text-base text-mutedInk">Sheep Meadow, Central Park, New York City</p>
+            </div>
+          </div>
+        `;
+      } else {
+        lightboxTitle.textContent = 'Official Lineup Poster — poster2.jpg';
+        lightboxDownloadLink.href = 'poster2.jpg';
+        lightboxDownloadLink.setAttribute('download', 'poster2.jpg');
+        lightboxBody.innerHTML = `
+          <div class="w-full flex flex-col items-center justify-center">
+            <img 
+              id="lightbox-poster-img"
+              src="poster2.jpg" 
+              alt="BLOOM Festival Official Lineup Poster" 
+              onclick="togglePosterZoom()"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+              class="max-h-[72vh] w-auto border border-ink/15 shadow-soft-lg rounded-xl cursor-zoom-in transition-all duration-200"
+            />
+            <div class="hidden p-8 text-center bg-white border border-ink/15 shadow-soft rounded-2xl">
+              <img src="bloomlogo.png" alt="BLOOM" class="w-56 mx-auto bloom-logo-blend mb-2" data-bloom-logo-img />
+              <p class="text-xs font-medium tracking-[0.06em] text-mutedInk">March 20–21, 2027 • Sheep Meadow, Central Park, NYC</p>
+              <p class="mt-4 font-festival font-semibold text-2xl text-coralRose">Sabrina Carpenter • Justin Bieber • SZA</p>
+              <p class="mt-2 font-normal text-sm text-mutedInk">ENHYPEN • Bad Bunny • Clario • sombr • Calvin Harris • Zara Larson • Tyla • TXT • Bruno Mars • Post Malone &amp; More</p>
+            </div>
+          </div>
+        `;
+      }
+
+      posterLightbox.classList.remove('hidden');
+      posterLightbox.classList.add('flex');
+    }
+
+    function togglePosterZoom() {
+      const img = document.getElementById('lightbox-poster-img');
+      if (!img) return;
+      isPosterZoomed = !isPosterZoomed;
+      if (isPosterZoomed) {
+        img.classList.remove('max-h-[72vh]', 'w-auto', 'cursor-zoom-in');
+        img.classList.add('w-full', 'max-w-3xl', 'h-auto', 'cursor-zoom-out');
+        lightboxZoomBtn.textContent = 'Fit −';
+      } else {
+        img.classList.add('max-h-[72vh]', 'w-auto', 'cursor-zoom-in');
+        img.classList.remove('w-full', 'max-w-3xl', 'h-auto', 'cursor-zoom-out');
+        lightboxZoomBtn.textContent = 'Zoom +';
+      }
+    }
+
+    function closePosterLightbox() {
+      posterLightbox.classList.add('hidden');
+      posterLightbox.classList.remove('flex');
+      isPosterZoomed = false;
+    }
+
+    function notifyPosterDownload(filename) {
+      showToast(`Downloading ${filename}...`);
+    }
+
+    posterLightbox.addEventListener('click', (e) => {
+      if (e.target === posterLightbox) closePosterLightbox();
+    });
+
+    // Splash & Nav
+    const splashScreen = document.getElementById('splash-screen');
+    const skipSplashBtn = document.getElementById('skip-splash');
+
+    function dismissSplash() {
+      if (splashScreen) splashScreen.classList.add('fade-out');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    window.addEventListener('load', () => {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      setTimeout(dismissSplash, 1400);
+    });
+    if (skipSplashBtn) skipSplashBtn.addEventListener('click', dismissSplash);
+
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Falling Petals Canvas
+    const canvas = document.getElementById('petal-canvas');
+    const ctx = canvas.getContext('2d');
+    let petals = [];
+
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const petalColors = [
+      'rgba(247, 183, 214, 0.55)',
+      'rgba(253, 246, 155, 0.65)',
+      'rgba(216, 92, 138, 0.30)'
+    ];
+
+    class Petal {
+      constructor() { this.reset(true); }
+      reset(initial = false) {
+        this.x = Math.random() * canvas.width;
+        this.y = initial ? Math.random() * canvas.height : -20;
+        this.size = 5 + Math.random() * 7;
+        this.speedY = 0.35 + Math.random() * 0.55;
+        this.speedX = -0.25 + Math.random() * 0.5;
+        this.rotation = Math.random() * Math.PI * 2;
+        this.rotSpeed = (Math.random() - 0.5) * 0.014;
+        this.wobble = Math.random() * Math.PI * 2;
+        this.color = petalColors[Math.floor(Math.random() * petalColors.length)];
+      }
+      update() {
+        this.y += this.speedY;
+        this.wobble += 0.018;
+        this.x += this.speedX + Math.sin(this.wobble) * 0.3;
+        this.rotation += this.rotSpeed;
+        if (this.y > canvas.height + 25) this.reset(false);
+      }
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rotation);
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.moveTo(0, -this.size);
+        ctx.bezierCurveTo(this.size * 0.85, -this.size * 0.4, this.size * 0.85, this.size * 0.6, 0, this.size);
+        ctx.bezierCurveTo(-this.size * 0.85, this.size * 0.6, -this.size * 0.85, -this.size * 0.4, 0, -this.size);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    petals = Array.from({ length: window.innerWidth < 640 ? 12 : 20 }, () => new Petal());
+    function animatePetals() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const petal of petals) {
+        petal.update();
+        petal.draw();
+      }
+      requestAnimationFrame(animatePetals);
+    }
+    animatePetals();
+
+    // 2027 Stage Schedule & Set Times Data
+    const stageLocations = {
+      'Cherry Blossom Main': 'South Lawn • West 66th St',
+      'Botanical Glasshouse': 'East Grove • East 69th St',
+      'Sunset Meadow Stage': 'North Meadow • Art Walk'
+    };
+
+    const artistsData = [
+      { id: 'sabrina-carpenter', name: 'Sabrina Carpenter', tier: 'headliner', day: 'saturday', dayLabel: 'Saturday · Mar 20', genre: 'Pop & R&B', stage: 'Cherry Blossom Main', startSort: 2045, time: '8:45 PM – 10:00 PM', bio: 'Theatrical pop hooks, vintage glamour, and a custom floral stage set under the Central Park skyline.', vibes: ['Golden-Hour Pop', 'Live Strings'] },
+      { id: 'justin-bieber', name: 'Justin Bieber', tier: 'headliner', day: 'saturday', dayLabel: 'Saturday · Mar 20', genre: 'Pop & R&B', stage: 'Cherry Blossom Main', startSort: 1900, time: '7:00 PM – 8:15 PM', bio: 'Chart-topping R&B-pop anthems and stripped-back vocal arrangements across Sheep Meadow.', vibes: ['Arena R&B-Pop', 'Full Live Band'] },
+      { id: 'post-malone', name: 'Post Malone', tier: 'supporting', day: 'saturday', dayLabel: 'Saturday · Mar 20', genre: 'Latin & Hip-Hop', stage: 'Cherry Blossom Main', startSort: 1830, time: '6:30 PM – 7:00 PM', bio: 'Special sunset acoustic-meets-arena hits set in the heart of New York City.', vibes: ['Sunset Crossover', 'Special Guest'] },
+      { id: 'enhypen', name: 'ENHYPEN', tier: 'subheadliner', day: 'saturday', dayLabel: 'Saturday · Mar 20', genre: 'K-Pop & Global', stage: 'Cherry Blossom Main', startSort: 1730, time: '5:30 PM – 6:30 PM', bio: 'High-precision choreography and kinetic pop-rock spectacle lighting up Saturday afternoon in Manhattan.', vibes: ['K-Pop Anthems', 'Full Choreography'] },
+      { id: 'tate-mcrae', name: 'Tate McRae', tier: 'subheadliner', day: 'saturday', dayLabel: 'Saturday · Mar 20', genre: 'Pop & R&B', stage: 'Cherry Blossom Main', startSort: 1600, time: '4:00 PM – 5:00 PM', bio: 'Electrifying pop hooks and athletic dance breaks commanding the Sheep Meadow main stage.', vibes: ['Alt-Pop Dance', 'Kinetic'] },
+      { id: 'jonas-brothers', name: 'Jonas Brothers', tier: 'supporting', day: 'saturday', dayLabel: 'Saturday · Mar 20', genre: 'Pop & R&B', stage: 'Cherry Blossom Main', startSort: 1430, time: '2:30 PM – 3:30 PM', bio: 'Joyful pop-rock nostalgia and horn-driven singalongs for the whole meadow.', vibes: ['Pop-Rock', 'Singalong'] },
+      { id: 'lisa', name: 'LISA', tier: 'supporting', day: 'saturday', dayLabel: 'Saturday · Mar 20', genre: 'K-Pop & Global', stage: 'Cherry Blossom Main', startSort: 1330, time: '1:30 PM – 2:15 PM', bio: 'Global pop icon bringing fierce choreography and runway-caliber spectacle.', vibes: ['Global Superstar', 'Pop Icon'] },
+
+      { id: 'sza', name: 'SZA', tier: 'headliner', day: 'sunday', dayLabel: 'Sunday · Mar 21', genre: 'Pop & R&B', stage: 'Cherry Blossom Main', startSort: 2045, time: '8:45 PM – 10:00 PM', bio: 'Lush botanical R&B storytelling and twilight vocals closing out BLOOM Festival on Sunday night.', vibes: ['Velvet R&B', 'Sunday Closer'] },
+      { id: 'bad-bunny', name: 'Bad Bunny', tier: 'subheadliner', day: 'sunday', dayLabel: 'Sunday · Mar 21', genre: 'Latin & Hip-Hop', stage: 'Cherry Blossom Main', startSort: 1900, time: '7:00 PM – 8:15 PM', bio: 'Caribbean percussion and stadium-sized energy echoing across Central Park at dusk.', vibes: ['Urbano Global', 'Sunset Party'] },
+      { id: 'bruno-mars', name: 'Bruno Mars', tier: 'supporting', day: 'sunday', dayLabel: 'Sunday · Mar 21', genre: 'Pop & R&B', stage: 'Cherry Blossom Main', startSort: 1815, time: '6:15 PM – 6:55 PM', bio: 'Special golden-hour silk-sonic funk showcase with the Hooligans live band.', vibes: ['24K Funk', 'Special Sunset Set'] },
+      { id: 'tyla', name: 'Tyla', tier: 'subheadliner', day: 'sunday', dayLabel: 'Sunday · Mar 21', genre: 'Pop & R&B', stage: 'Cherry Blossom Main', startSort: 1715, time: '5:15 PM – 6:15 PM', bio: 'Amapiano-infused pop rhythms and hypnotic choreography in the afternoon Central Park sun.', vibes: ['Popiano', 'Sun-Kissed'] },
+      { id: 'txt', name: 'TXT', tier: 'subheadliner', day: 'sunday', dayLabel: 'Sunday · Mar 21', genre: 'K-Pop & Global', stage: 'Cherry Blossom Main', startSort: 1545, time: '3:45 PM – 4:45 PM', bio: 'TOMORROW X TOGETHER bring anthemic pop-rock energy and bright visual staging.', vibes: ['K-Pop Rock', 'Anthemic'] },
+      { id: 'teddy-swims', name: 'Teddy Swims', tier: 'supporting', day: 'sunday', dayLabel: 'Sunday · Mar 21', genre: 'Pop & R&B', stage: 'Cherry Blossom Main', startSort: 1415, time: '2:15 PM – 3:15 PM', bio: 'Gritty southern-soul powerhouse vocals and heartfelt pop anthems.', vibes: ['Modern Soul', 'Power Vocals'] },
+
+      // Botanical Glasshouse
+      { id: 'daniel-caser', name: 'Daniel Caser', tier: 'supporting', day: 'saturday', dayLabel: 'Saturday · Mar 20', genre: 'Pop & R&B', stage: 'Botanical Glasshouse', startSort: 1945, time: '7:45 PM – 8:45 PM', bio: 'Velvety nocturnal R&B ballads glowing amid orchids and evening mist.', vibes: ['Velvet R&B', 'Intimate'] },
+      { id: 'clario', name: 'Clario', tier: 'subheadliner', day: 'saturday', dayLabel: 'Saturday · Mar 20', genre: 'Indie & Alt', stage: 'Botanical Glasshouse', startSort: 1815, time: '6:15 PM – 7:15 PM', bio: 'Warm analog bedroom-pop melodies, flute harmonies, and golden-hour intimacy inside the Glasshouse.', vibes: ['Soft Indie', 'Analog Warmth'] },
+      { id: 'beabadoobee', name: 'Beabadoobee', tier: 'supporting', day: 'saturday', dayLabel: 'Saturday · Mar 20', genre: 'Indie & Alt', stage: 'Botanical Glasshouse', startSort: 1645, time: '4:45 PM – 5:45 PM', bio: '90s-kissed fuzzy indie rock and sweet daydream melodies.', vibes: ['Indie Rock', 'Sunlit'] },
+      { id: 'adela', name: 'Adéla', tier: 'subheadliner', day: 'saturday', dayLabel: 'Saturday · Mar 20', genre: 'Pop & R&B', stage: 'Botanical Glasshouse', startSort: 1530, time: '3:30 PM – 4:15 PM', bio: 'Sleek avant-pop drama and razor-sharp choreography ushering in the afternoon bloom.', vibes: ['Avant-Pop', 'Theatrical'] },
+      { id: 'cortis', name: 'Cortis', tier: 'supporting', day: 'saturday', dayLabel: 'Saturday · Mar 20', genre: 'Electronic & Dance', stage: 'Botanical Glasshouse', startSort: 1400, time: '2:00 PM – 3:00 PM', bio: 'Hypnotic organic house and shimmering spring synth textures.', vibes: ['Organic House', 'Botanical'] },
+
+      { id: 'raye', name: 'RAYE', tier: 'subheadliner', day: 'sunday', dayLabel: 'Sunday · Mar 21', genre: 'Pop & R&B', stage: 'Botanical Glasshouse', startSort: 1830, time: '6:30 PM – 7:30 PM', bio: 'Show-stopping brass arrangements, jazz-infused soul, and breathtaking vocal range.', vibes: ['Orchestral Soul', 'Live Brass'] },
+      { id: 'sombr', name: 'sombr', tier: 'subheadliner', day: 'sunday', dayLabel: 'Sunday · Mar 21', genre: 'Indie & Alt', stage: 'Botanical Glasshouse', startSort: 1645, time: '4:45 PM – 5:45 PM', bio: 'New York native alt-pop romanticism with soaring falsetto and shimmering guitar textures.', vibes: ['NYC Alt-Pop', 'Hometown Set'] },
+      { id: 'laufey', name: 'Laufey', tier: 'supporting', day: 'sunday', dayLabel: 'Sunday · Mar 21', genre: 'Indie & Alt', stage: 'Botanical Glasshouse', startSort: 1515, time: '3:15 PM – 4:15 PM', bio: 'Bossa-nova strings, classic jazz romance, and cello melodies tailored for Central Park blossoms.', vibes: ['Chamber Jazz', 'Blossom Waltz'] },
+
+      // Sunset Meadow Stage
+      { id: 'calvin-harris', name: 'Calvin Harris', tier: 'subheadliner', day: 'saturday', dayLabel: 'Saturday · Mar 20', genre: 'Electronic & Dance', stage: 'Sunset Meadow Stage', startSort: 1930, time: '7:30 PM – 8:45 PM', bio: 'Mainstage house drops and festival dance-pop classics beneath the spring twilight.', vibes: ['Euphoric House', 'Mainstage Drops'] },
+      { id: 'karol-g', name: 'Karol G', tier: 'supporting', day: 'saturday', dayLabel: 'Saturday · Mar 20', genre: 'Latin & Hip-Hop', stage: 'Sunset Meadow Stage', startSort: 1800, time: '6:00 PM – 7:00 PM', bio: 'Vibrant pastel fiesta energy and global Latin hits across Sheep Meadow.', vibes: ['Latin Fiesta', 'Vibrant'] },
+      { id: 'zara-larson', name: 'Zara Larson', tier: 'subheadliner', day: 'saturday', dayLabel: 'Saturday · Mar 20', genre: 'Pop & R&B', stage: 'Sunset Meadow Stage', startSort: 1745, time: '5:45 PM – 6:45 PM', bio: 'Scandinavian dance-pop powerhouse bringing soaring vocals and nonstop festival momentum.', vibes: ['Dance-Pop', 'High Energy'] },
+      { id: 'don-toliver', name: 'Don Toliver', tier: 'supporting', day: 'saturday', dayLabel: 'Saturday · Mar 20', genre: 'Latin & Hip-Hop', stage: 'Sunset Meadow Stage', startSort: 1615, time: '4:15 PM – 5:15 PM', bio: 'Psychedelic melodic trap and atmospheric basslines rolling across Central Park.', vibes: ['Melodic Trap', 'Psychedelic'] },
+      { id: 'katseye', name: 'KATSEYE', tier: 'supporting', day: 'saturday', dayLabel: 'Saturday · Mar 20', genre: 'K-Pop & Global', stage: 'Sunset Meadow Stage', startSort: 1500, time: '3:00 PM – 3:45 PM', bio: 'Global girl-group harmonies and infectious pop choreography.', vibes: ['Global Pop', 'Girl Group'] },
+
+      { id: 'john-summit', name: 'John Summit', tier: 'supporting', day: 'sunday', dayLabel: 'Sunday · Mar 21', genre: 'Electronic & Dance', stage: 'Sunset Meadow Stage', startSort: 1930, time: '7:30 PM – 8:45 PM', bio: 'Tech-house grooves and sunset hands-in-the-air energy across Manhattan.', vibes: ['Tech House', 'Sunset Peak'] },
+      { id: 'doechii', name: 'Doechii', tier: 'supporting', day: 'sunday', dayLabel: 'Sunday · Mar 21', genre: 'Latin & Hip-Hop', stage: 'Sunset Meadow Stage', startSort: 1800, time: '6:00 PM – 7:00 PM', bio: 'Fearless, theatrical hip-hop virtuosity and electric stage command.', vibes: ['Avant Hip-Hop', 'Electric'] },
+      { id: 'bebe-rexha', name: 'Bebe Rexha', tier: 'subheadliner', day: 'sunday', dayLabel: 'Sunday · Mar 21', genre: 'Pop & R&B', stage: 'Sunset Meadow Stage', startSort: 1630, time: '4:30 PM – 5:30 PM', bio: 'Brooklyn-born powerhouse vocals and dance-floor singalongs back in her hometown.', vibes: ['NYC Homecoming', 'Dance-Pop'] },
+      { id: '5-seconds-of-summer', name: '5 Seconds of Summer', tier: 'supporting', day: 'sunday', dayLabel: 'Sunday · Mar 21', genre: 'Indie & Alt', stage: 'Sunset Meadow Stage', startSort: 1500, time: '3:00 PM – 4:00 PM', bio: 'High-octane pop-rock anthems and shimmering synth-wave hooks.', vibes: ['Pop-Rock', 'Festival Anthems'] },
+      { id: 'pitbull', name: 'Pitbull', tier: 'supporting', day: 'sunday', dayLabel: 'Sunday · Mar 21', genre: 'Latin & Hip-Hop', stage: 'Sunset Meadow Stage', startSort: 1345, time: '1:45 PM – 2:45 PM', bio: 'Mr. Worldwide turns Sunday afternoon into an unstoppable Manhattan block party.', vibes: ['Global Party', 'Nonstop Hits'] }
+    ];
+
+    let activeDay = 'all';
+    let activeStage = 'all';
+    let selectedArtistId = artistsData[0].id;
+
+    const stageHeaderStyles = {
+      'Cherry Blossom Main': 'bg-blushPaper/90 text-ink',
+      'Botanical Glasshouse': 'bg-buttercream/70 text-ink',
+      'Sunset Meadow Stage': 'bg-blushPink/45 text-ink'
+    };
+
+    function renderStageSchedule() {
+      const filtered = artistsData.filter(artist => {
+        const matchesDay = activeDay === 'all' || artist.day === activeDay;
+        const matchesStage = activeStage === 'all' || artist.stage === activeStage;
+        return matchesDay && matchesStage;
+      });
+
+      const container = document.getElementById('stage-grid-container');
+      const emptyState = document.getElementById('schedule-empty');
+
+      if (filtered.length === 0) {
+        container.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      const stagesToRender = activeStage === 'all'
+        ? ['Cherry Blossom Main', 'Botanical Glasshouse', 'Sunset Meadow Stage']
+        : [activeStage];
+
+      container.innerHTML = stagesToRender.map(stageName => {
+        const stageArtists = filtered
+          .filter(a => a.stage === stageName)
+          .sort((a, b) => {
+            if (a.day !== b.day) return a.day === 'saturday' ? -1 : 1;
+            return b.startSort - a.startSort;
+          });
+
+        if (stageArtists.length === 0) return '';
+
+        return `
+          <div class="bg-white border border-ink/15 shadow-soft-lg rounded-2xl overflow-hidden">
+            <div class="${stageHeaderStyles[stageName]} border-b border-ink/10 px-6 py-4 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <h3 class="font-festival font-semibold text-2xl sm:text-3xl tracking-tight">${stageName}</h3>
+              </div>
+              <span class="bg-white/90 border border-ink/10 text-mutedInk rounded-full text-xs font-medium px-3.5 py-1">
+                ${stageLocations[stageName]}
+              </span>
+            </div>
+
+            <div class="p-4 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${stageArtists.map(a => {
+                const isSelected = a.id === selectedArtistId;
+                return `
+                  <button onclick="selectArtist('${a.id}')" class="text-left p-4 rounded-xl border transition-all flex flex-col justify-between gap-2.5 ${isSelected ? 'bg-[#FFF8FB] border-coralRose/60 shadow-soft -translate-y-0.5' : 'bg-[#FFFAFA] border-ink/12 hover:bg-blushPaper/50 hover:border-ink/25'}">
+                    <div class="flex items-center justify-between gap-2 w-full">
+                      <span class="text-xs font-medium px-2.5 py-0.5 rounded-full border border-ink/10 ${a.day === 'saturday' ? 'bg-blushPaper text-ink' : 'bg-buttercream/60 text-ink'}">
+                        ${a.day === 'saturday' ? 'Sat · Mar 20' : 'Sun · Mar 21'}
+                      </span>
+                      <span class="text-xs font-medium text-coralRose">${a.time}</span>
+                    </div>
+
+                    <div>
+                      <div class="flex items-baseline justify-between gap-2">
+                        <p class="font-festival font-semibold text-xl sm:text-2xl text-ink leading-tight">${a.name}</p>
+                        <span class="text-xs font-normal text-mutedInk shrink-0">${a.genre}</span>
+                      </div>
+                      <p class="mt-1.5 text-xs text-mutedInk leading-relaxed">${a.bio}</p>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectArtist(id) {
+      selectedArtistId = id;
+      const artist = artistsData.find(a => a.id === id);
+      if (!artist) return;
+
+      document.getElementById('preview-day-badge').textContent = artist.dayLabel;
+      document.getElementById('preview-genre-badge').textContent = artist.genre;
+      document.getElementById('preview-tier-label').textContent = artist.tier === 'headliner' ? 'Headliner' : artist.tier === 'subheadliner' ? 'Featured Set' : 'Special Guest';
+      document.getElementById('preview-name').textContent = artist.name;
+      document.getElementById('preview-stage').textContent = artist.stage;
+      document.getElementById('preview-time').textContent = artist.time;
+      document.getElementById('preview-location').textContent = stageLocations[artist.stage] || 'Sheep Meadow';
+      document.getElementById('preview-bio').textContent = artist.bio;
+
+      document.getElementById('preview-vibes').innerHTML = artist.vibes.map(v => `
+        <span class="text-xs font-medium px-3 py-1 rounded-full bg-blushPaper border border-ink/10 text-ink">${v}</span>
+      `).join('');
+
+      renderStageSchedule();
+    }
+
+    document.querySelectorAll('.day-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.day-tab').forEach(b => {
+          b.classList.remove('active', 'bg-ink', 'text-buttercream');
+          b.classList.add('bg-white', 'text-ink');
+        });
+        btn.classList.add('active', 'bg-ink', 'text-buttercream');
+        btn.classList.remove('bg-white', 'text-ink');
+        activeDay = btn.dataset.day;
+        renderStageSchedule();
+      });
+    });
+
+    document.querySelectorAll('.stage-tag').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.stage-tag').forEach(b => {
+          b.classList.remove('active', 'bg-buttercream/80', 'font-medium');
+          b.classList.add('bg-white', 'font-normal');
+        });
+        btn.classList.add('active', 'bg-buttercream/80', 'font-medium');
+        btn.classList.remove('bg-white', 'font-normal');
+        activeStage = btn.dataset.stage;
+        renderStageSchedule();
+      });
+    });
+
+    function resetScheduleFilters() {
+      activeDay = 'all';
+      activeStage = 'all';
+      document.querySelector('.day-tab[data-day="all"]').click();
+      document.querySelector('.stage-tag[data-stage="all"]').click();
+    }
+
+    // Box Office Cart
+    const checkoutModal = document.getElementById('checkout-modal');
+    const prices = { single: 185, weekend: 335, vip: 645 };
+    const quantities = { single: 0, weekend: 1, vip: 0 };
+
+    function openCheckoutModal(preselectTier = null) {
+      if (preselectTier && quantities[preselectTier] === 0) {
+        quantities.single = 0;
+        quantities.weekend = 0;
+        quantities.vip = 0;
+        quantities[preselectTier] = 1;
+      }
+      updateCheckoutDisplay();
+      checkoutModal.classList.remove('hidden');
+      checkoutModal.classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      checkoutModal.classList.add('hidden');
+      checkoutModal.classList.remove('flex');
+    }
+
+    checkoutModal.addEventListener('click', (e) => {
+      if (e.target === checkoutModal) closeCheckoutModal();
+    });
+
+    function updateQty(tier, delta) {
+      quantities[tier] = Math.max(0, Math.min(10, quantities[tier] + delta));
+      updateCheckoutDisplay();
+    }
+
+    function updateCheckoutDisplay() {
+      document.getElementById('qty-single').textContent = quantities.single;
+      document.getElementById('qty-weekend').textContent = quantities.weekend;
+      document.getElementById('qty-vip').textContent = quantities.vip;
+
+      const totalCount = quantities.single + quantities.weekend + quantities.vip;
+      const subtotal = (quantities.single * prices.single) + (quantities.weekend * prices.weekend) + (quantities.vip * prices.vip);
+      const fees = subtotal * 0.08;
+      const total = subtotal + fees;
+
+      document.getElementById('total-passes').textContent = `${totalCount} ${totalCount === 1 ? 'pass' : 'passes'}`;
+      document.getElementById('checkout-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('checkout-fees').textContent = `$${fees.toFixed(2)}`;
+      document.getElementById('checkout-total').textContent = `$${total.toFixed(2)}`;
+
+      const confirmBtn = document.getElementById('confirm-order-btn');
+      if (totalCount === 0) {
+        confirmBtn.disabled = true;
+        confirmBtn.classList.add('opacity-40', 'cursor-not-allowed');
+      } else {
+        confirmBtn.disabled = false;
+        confirmBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+      }
+    }
+
+    function completeReservation() {
+      const totalCount = quantities.single + quantities.weekend + quantities.vip;
+      if (totalCount === 0) return;
+      closeCheckoutModal();
+      showToast(`Reserved ${totalCount} BLOOM 2027 ${totalCount === 1 ? 'wristband' : 'wristbands'}.`);
+    }
+
+    document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const emailInput = document.getElementById('newsletter-email');
+      if (emailInput.value.trim()) {
+        showToast(`Added ${emailInput.value.trim()} to set-time alerts.`);
+        emailInput.value = '';
+      }
+    });
+
+    let toastTimeout = null;
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      banner.classList.remove('translate-y-24', 'opacity-0');
+      banner.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('translate-y-24', 'opacity-0');
+        banner.classList.remove('translate-y-0', 'opacity-100');
+      }, 4000);
+    }
+
+    renderStageSchedule();
+    updateCheckoutDisplay();
+  </script>
+</body>
+</html>
